@@ -1,0 +1,10 @@
+# Student data never goes into git, not even anonymised exports.
+data/
+*.csv
+*.parquet
+*.zip
+
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.DS_Store
