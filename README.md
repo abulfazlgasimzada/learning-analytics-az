@@ -79,7 +79,7 @@ The Eedi and MOC scales are not comparable with each other.
 | 4 | — | Use the model to pick practice problems in WOC | planned |
 
 The models are written directly in PyTorch: two embedding tables, a sigmoid and binary
-cross-entropy, with a normal prior on ability. Comments in the notebooks are in Azerbaijani.
+cross-entropy, with a normal prior on ability. The comments explain each step.
 
 ---
 
