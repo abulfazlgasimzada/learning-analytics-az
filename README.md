@@ -10,6 +10,7 @@ public dataset and then on real exam data from an olympiad preparation centre in
 
 - [Results so far](#results-so-far)
 - [Data](#data)
+- [Open data](#open-data)
 - [Notebooks](#notebooks)
 - [Data and privacy](#data-and-privacy)
 - [Running](#running)
@@ -69,6 +70,21 @@ The Eedi and MOC scales are not comparable with each other.
 
 ---
 
+## Open data
+
+The real MOC answers are not published, but two files made from them are, in
+[`open-data/`](open-data/):
+
+- **[`moc_questions.csv`](open-data/moc_questions.csv)**: 573 questions with difficulty,
+  discrimination, share correct and a flag for suspect answer keys. It holds no student data.
+- **[`moc_synthetic_answers.csv`](open-data/moc_synthetic_answers.csv)**: 30 434 answers from
+  1 028 invented students, simulated from the fitted model. Per-question share correct matches the
+  real data with r = 0.91. Use it to run notebook 02 without access to the real data.
+
+[`open-data/README.md`](open-data/README.md) explains every column and how the simulation works.
+
+---
+
 ## Notebooks
 
 | Step | Notebook | Question | Status |
@@ -90,7 +106,8 @@ cross-entropy, with a normal prior on ability. The comments explain each step.
   replaced with random codes inside temporary tables, so the mapping is never stored. Names,
   phone numbers, schools, exam titles and exact times are not exported.
 - Most students are minors. MOC data is used only with the centre's permission and is never
-  published at student level. Only totals and model results like the figures above are shared.
+  published at student level. Only totals, model results and the synthetic data in `open-data/`
+  are shared.
 
 ---
 
