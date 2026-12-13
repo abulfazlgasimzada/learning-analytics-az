@@ -12,6 +12,7 @@ public dataset and then on real exam data from an olympiad preparation centre in
 - [Data](#data)
 - [Open data](#open-data)
 - [Notebooks](#notebooks)
+- [Coming soon: MOC and WOC](#coming-soon-moc-and-woc)
 - [Data and privacy](#data-and-privacy)
 - [Running](#running)
 - [Author](#author)
@@ -119,11 +120,29 @@ The real MOC answers are not published, but two files made from them are, in
 | 1 | [`01_irt_eedi.ipynb`](notebooks/01_irt_eedi.ipynb) | 1PL and 2PL item response theory on Eedi | done |
 | 2 | [`02_irt_moc.ipynb`](notebooks/02_irt_moc.ipynb) | Same models on MOC exams: which problems are hard, which keys are wrong | done |
 | 3 | [`03_knowledge_tracing.ipynb`](notebooks/03_knowledge_tracing.ipynb) | Predict the next answer from past answers (BKT, DKT) | done |
-| 4 | — | Use the model to pick practice problems in WOC | planned |
+| 4 | — | Use the model to pick practice problems in WOC | coming soon |
 
 The models are written directly in PyTorch: two embedding tables, a sigmoid and binary
 cross-entropy, with a normal prior on ability. The comments explain each step.
 
+
+---
+
+## Coming soon: MOC and WOC
+
+These models will not stay in notebooks. They are being moved into the two platforms the data
+came from: **MOC** (teacher tools) and **WOC** (adaptive practice). A nightly job on the MOC
+server fits the models and writes small result tables that the websites read; no data leaves the server.
+
+| Phase | Where | What | Status |
+| --- | --- | --- | --- |
+| 1 | MOC | Topic tag and stable id for every question, time of each answer | coming soon |
+| 2 | MOC | Answer key check after each exam, question difficulty, ability on one scale | coming soon |
+| 3 | MOC | Teacher panel: topic mastery per student, early warning | coming soon |
+| 4 | WOC | Adaptive practice: next problem from the weakest topic, feedback after each answer | coming soon |
+| 5 | MOC + WOC | Study: adaptive practice vs usual homework over 2–3 months | coming soon |
+
+The full plan is in [`docs/roadmap.md`](docs/roadmap.md).
 ---
 
 ## Data and privacy
