@@ -53,6 +53,33 @@ puts different exams on one scale, so comparisons between grades are weak. MOC s
 for olympiads by choice, so the results describe that group, not pupils in Azerbaijan in general.
 The Eedi and MOC scales are not comparable with each other.
 
+### Knowledge tracing on MOC homework
+
+The homework data has no topic per question, so topics come from homework titles (9 topics,
+27 560 answers from 161 students). Full olympiad papers mix topics and are left out. The split
+is by student: the 32 test students are never seen in training.
+
+| Model | AUC | Accuracy |
+| --- | ---: | ---: |
+| Topic share correct | 0.599 | 0.767 |
+| Question share correct | 0.703 | 0.783 |
+| BKT | 0.709 | 0.805 |
+| DKT (LSTM) | 0.804 | 0.817 |
+| DKT + question difficulty | 0.808 | 0.820 |
+
+![AUC of knowledge tracing models on test students](docs/figures/kt_auc.png)
+
+**5. DKT beats BKT clearly.** BKT traces each topic on its own and knows nothing of the
+student's general strength; DKT carries it across topics. Only 25 test answers come from redone
+homeworks, so the gap is not from students repeating answers they have already seen.
+
+**6. Learning shows between homeworks, not between questions.** BKT's learn rate comes out near 0
+for every topic: a homework's questions are answered in one go, without feedback. Counted per
+homework, the share correct rises from 0.72 to 0.78 to 0.84 over a student's 1st, 2nd and 3rd
+homework in a topic, although the students who reach a 3rd homework may simply be stronger.
+
+![Share correct by homework number within a topic](docs/figures/kt_practice_curve.png)
+
 ---
 
 ## Data
@@ -91,7 +118,7 @@ The real MOC answers are not published, but two files made from them are, in
 | --- | --- | --- | --- |
 | 1 | [`01_irt_eedi.ipynb`](notebooks/01_irt_eedi.ipynb) | 1PL and 2PL item response theory on Eedi | done |
 | 2 | [`02_irt_moc.ipynb`](notebooks/02_irt_moc.ipynb) | Same models on MOC exams: which problems are hard, which keys are wrong | done |
-| 3 | `03_knowledge_tracing.ipynb` | Predict the next answer from past answers (BKT, DKT) | next |
+| 3 | [`03_knowledge_tracing.ipynb`](notebooks/03_knowledge_tracing.ipynb) | Predict the next answer from past answers (BKT, DKT) | done |
 | 4 | — | Use the model to pick practice problems in WOC | planned |
 
 The models are written directly in PyTorch: two embedding tables, a sigmoid and binary

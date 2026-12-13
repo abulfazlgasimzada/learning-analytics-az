@@ -53,4 +53,9 @@ from homework_results;
 \copy (select cs.code as student, dense_rank() over (order by s.created_at, s.id) as session, a.question_index as q, a.is_correct::int as is_correct, a.time_taken, s.created_at::date as day from live_answers a join live_players p on p.id = a.player_id join live_sessions s on s.id = a.session_id join centre_students cs on cs.real_id = p.student_id::text order by session, student, q) to stdout with csv header
 \o
 
+-- 4) Homework titles, used to group homeworks by topic (no people in here)
+\o /tmp/moc-export/homeworks.csv
+\copy (select coalesce('H' || r.homework_id, 'P' || r.practice_exam_id) as homework, trim(coalesce(h.title, p.title)) as title, coalesce(p.category_name, '') as category from (select distinct homework_id, practice_exam_id from homework_results where local_student_id is not null) r left join homeworks h on h.id = r.homework_id left join practice_exams p on p.id = r.practice_exam_id order by 1) to stdout with csv header
+\o
+
 commit;
